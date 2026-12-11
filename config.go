@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/richardwilkes/toolbox/v2/errs"
-	"gopkg.in/yaml.v3"
+	"github.com/richardwilkes/toolbox/v3/errs"
+	"go.yaml.in/yaml/v3"
 )
 
 const (

@@ -13,10 +13,10 @@ import (
 	"flag"
 	"path/filepath"
 
-	"github.com/richardwilkes/toolbox/v2/errs"
-	"github.com/richardwilkes/toolbox/v2/xflag"
-	"github.com/richardwilkes/toolbox/v2/xos"
-	"github.com/richardwilkes/toolbox/v2/xslog"
+	"github.com/richardwilkes/toolbox/v3/errs"
+	"github.com/richardwilkes/toolbox/v3/xflag"
+	"github.com/richardwilkes/toolbox/v3/xos"
+	"github.com/richardwilkes/toolbox/v3/xslog"
 )
 
 func main() {
@@ -34,7 +34,7 @@ func main() {
 	logCfg := xslog.Config{Console: true}
 	logCfg.AddFlags()
 	xflag.SetUsage(nil, "Keeps the sponsor roles on a Discord server in step with GitHub Sponsors tiers.", "")
-	xflag.Parse()
+	xos.ExitIfErr(xflag.Parse())
 
 	cfg, err := loadConfig(*configPath)
 	if err == nil {
